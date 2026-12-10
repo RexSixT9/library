@@ -1,0 +1,86 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "isbn": "9780132350884",
+      "category": "Programming",
+      "year": 2008,
+      "totalCopies": 2,
+      "shelf": "A1"
+    },
+    {
+      "id": 2,
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "isbn": "9780141439518",
+      "category": "Fiction",
+      "year": 1813,
+      "totalCopies": 2,
+      "shelf": "B2"
+    },
+    {
+      "id": 3,
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "isbn": "9780553380163",
+      "category": "Science",
+      "year": 1988,
+      "totalCopies": 1,
+      "shelf": "C1"
+    },
+    {
+      "title": "Dec",
+      "author": "dec",
+      "isbn": "4545545",
+      "category": "Fiction",
+      "year": 2025,
+      "totalCopies": 1,
+      "shelf": "1",
+      "id": 4
+    }
+  ],
+  "loans": [
+    {
+      "id": 1,
+      "bookId": 3,
+      "borrowerName": "Anu",
+      "issueDate": "2026-11-10",
+      "dueDate": "2026-11-24",
+      "returnDate": "2026-12-07"
+    },
+    {
+      "borrowerName": "Rex",
+      "dueDate": "2026-12-06",
+      "bookId": 3,
+      "issueDate": "2026-12-06",
+      "returnDate": "2026-12-08",
+      "id": 2
+    },
+    {
+      "borrowerName": "Rex",
+      "dueDate": "2026-12-27",
+      "bookId": 1,
+      "issueDate": "2026-12-07",
+      "returnDate": "2026-12-08",
+      "id": 3
+    },
+    {
+      "borrowerName": "Suni",
+      "dueDate": "2026-12-06",
+      "bookId": 4,
+      "issueDate": "2026-12-05",
+      "returnDate": "2026-12-08",
+      "id": 4
+    },
+    {
+      "borrowerName": "Sasi",
+      "dueDate": "2026-12-10",
+      "bookId": 1,
+      "issueDate": "2026-12-10",
+      "returnDate": null,
+      "id": 5
+    }
+  ]
+}

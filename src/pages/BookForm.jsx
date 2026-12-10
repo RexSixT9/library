@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
-import { api, availableCopies } from "../services/api";
+import { api, getIssuedCopies } from "../services/api";
 import { BookCover, Button, Card, Input, Message, PageHeader } from "../components/ui";
 
 const emptyForm = {
@@ -27,17 +27,17 @@ export default function BookForm() {
   const isEditMode = Boolean(id);
 
   // Find the book when editing
-  let book = null;
-  if (isEditMode) {
-    for (let i = 0; i < books.length; i++) {
-      if (String(books[i].id) === String(id)) {
-        book = books[i];
-      }
-    }
-  }
+  const book = books.find((item) => {
+    return String(item.id) === String(id);
+  });
 
+  // Fill the form when the page opens
   useEffect(() => {
-    if (book) {
+    if (loading) {
+      return;
+    }
+
+    if (isEditMode && book) {
       setForm({
         title: book.title || "",
         author: book.author || "",
@@ -48,10 +48,12 @@ export default function BookForm() {
         shelf: book.shelf || "",
         cover: book.cover || "",
       });
-    } else {
+    }
+
+    if (!isEditMode) {
       setForm(emptyForm);
     }
-  }, [id, book ? book.id : "new"]);
+  }, [loading, id]);
 
   if (loading) {
     return <Message>Loading form...</Message>;
@@ -65,17 +67,15 @@ export default function BookForm() {
     return <Message>Book not found.</Message>;
   }
 
-  let issuedCopies = 0;
-  if (book) {
-    issuedCopies = Number(book.totalCopies) - availableCopies(book, loans);
-  }
+  const issuedCopies = book ? getIssuedCopies(book.id, loans) : 0;
 
   function handleChange(event) {
-    const fieldName = event.target.name;
+    const name = event.target.name;
     const value = event.target.value;
+
     setForm({
       ...form,
-      [fieldName]: value,
+      [name]: value,
     });
   }
 
@@ -108,7 +108,9 @@ export default function BookForm() {
     }
 
     if (isEditMode && totalCopies < issuedCopies) {
-      setFormError(`Total copies cannot be less than ${issuedCopies} because ${issuedCopies} cop${issuedCopies === 1 ? "y is" : "ies are"} currently issued.`);
+      setFormError(
+        `Total copies cannot be less than ${issuedCopies} because ${issuedCopies} cop${issuedCopies === 1 ? "y is" : "ies are"} currently issued.`
+      );
       return;
     }
 
@@ -124,12 +126,14 @@ export default function BookForm() {
     };
 
     setIsSaving(true);
+
     try {
       if (isEditMode) {
         await api.patch(`/books/${book.id}`, bookData);
       } else {
         await api.post("/books", bookData);
       }
+
       navigate("/books");
     } catch (err) {
       setFormError("Could not save the book. Please try again.");
@@ -188,7 +192,9 @@ export default function BookForm() {
                   required
                 />
                 {isEditMode && issuedCopies > 0 ? (
-                  <p className="mt-1 text-xs text-slate-500">{issuedCopies} cop{issuedCopies === 1 ? "y is" : "ies are"} currently issued.</p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {issuedCopies} cop{issuedCopies === 1 ? "y is" : "ies are"} currently issued.
+                  </p>
                 ) : null}
               </label>
 

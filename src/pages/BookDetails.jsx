@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
-import { api, availableCopies, today } from "../services/api";
+import { api, availableCopies, getIssuedCopies, today } from "../services/api";
 import { Badge, BookCover, Button, Card, Input, Message, Modal, PageHeader } from "../components/ui";
 
 export default function BookDetails() {
@@ -25,12 +25,9 @@ export default function BookDetails() {
   }
 
   // Find the book that matches the id from the URL
-  let book = null;
-  for (let i = 0; i < books.length; i++) {
-    if (String(books[i].id) === String(id)) {
-      book = books[i];
-    }
-  }
+  const book = books.find((item) => {
+    return String(item.id) === String(id);
+  });
 
   if (!book) {
     return (
@@ -44,7 +41,7 @@ export default function BookDetails() {
   }
 
   const copiesLeft = availableCopies(book, loans);
-  const issuedCopies = Number(book.totalCopies) - copiesLeft;
+  const issuedCopies = getIssuedCopies(book.id, loans);
   const canIssue = copiesLeft > 0;
   const canDelete = issuedCopies === 0;
 
@@ -81,6 +78,7 @@ export default function BookDetails() {
     setActionError("");
 
     const name = borrowerName.trim();
+
     if (name === "") {
       setActionError("Please enter the borrower name.");
       return;
@@ -105,6 +103,7 @@ export default function BookDetails() {
     };
 
     setIsWorking(true);
+
     try {
       await api.post("/loans", newLoan);
       await loadData();
@@ -127,14 +126,12 @@ export default function BookDetails() {
     }
 
     setIsWorking(true);
+
     try {
       // Remove loan records for this book first, then remove the book.
-      const relatedLoans = [];
-      for (let i = 0; i < loans.length; i++) {
-        if (loans[i].bookId === book.id) {
-          relatedLoans.push(loans[i]);
-        }
-      }
+      const relatedLoans = loans.filter((loan) => {
+        return loan.bookId === book.id;
+      });
 
       for (let i = 0; i < relatedLoans.length; i++) {
         await api.delete(`/loans/${relatedLoans[i].id}`);
@@ -203,7 +200,7 @@ export default function BookDetails() {
           </div>
 
           <div className="mt-5">
-            <Link to="/books" className="text-sm font-medium text-indigo-700 underline-offset-2 hover:underline">
+            <Link to="/books" className="text-sm font-medium text-indigo-700 underline-offset-2">
               Back to books
             </Link>
           </div>

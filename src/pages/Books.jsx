@@ -8,8 +8,8 @@ export default function Books() {
   const { books, loans, loading, error } = useLibrary();
 
   const [searchText, setSearchText] = useState("");
-  const [category, setCategory] = useState("");
-  const [status, setStatus] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("");
   const [sortBy, setSortBy] = useState("title");
 
   if (loading) {
@@ -23,41 +23,51 @@ export default function Books() {
   // Build a list of categories for the filter dropdown
   const categories = [];
   for (let i = 0; i < books.length; i++) {
-    const bookCategory = books[i].category;
-    if (bookCategory && categories.indexOf(bookCategory) === -1) {
-      categories.push(bookCategory);
+    const category = books[i].category;
+    if (category && !categories.includes(category)) {
+      categories.push(category);
     }
   }
   categories.sort();
 
-  // Filter books step by step so the logic is easy to follow
-  let visibleBooks = books.slice();
+  // Start with all books, then apply filters one by one
+  let visibleBooks = [...books];
 
   const search = searchText.trim().toLowerCase();
   if (search !== "") {
     visibleBooks = visibleBooks.filter((book) => {
-      const title = (book.title || "").toLowerCase();
-      const author = (book.author || "").toLowerCase();
+      const title = book.title.toLowerCase();
+      const author = book.author.toLowerCase();
       return title.includes(search) || author.includes(search);
     });
   }
 
-  if (category !== "") {
-    visibleBooks = visibleBooks.filter((book) => book.category === category);
+  if (selectedCategory !== "") {
+    visibleBooks = visibleBooks.filter((book) => {
+      return book.category === selectedCategory;
+    });
   }
 
-  if (status === "available") {
-    visibleBooks = visibleBooks.filter((book) => availableCopies(book, loans) > 0);
+  if (selectedStatus === "available") {
+    visibleBooks = visibleBooks.filter((book) => {
+      return availableCopies(book, loans) > 0;
+    });
   }
 
-  if (status === "issued") {
-    visibleBooks = visibleBooks.filter((book) => availableCopies(book, loans) === 0);
+  if (selectedStatus === "issued") {
+    visibleBooks = visibleBooks.filter((book) => {
+      return availableCopies(book, loans) === 0;
+    });
   }
 
   if (sortBy === "year") {
-    visibleBooks.sort((a, b) => Number(a.year) - Number(b.year));
+    visibleBooks.sort((a, b) => {
+      return Number(a.year) - Number(b.year);
+    });
   } else {
-    visibleBooks.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+    visibleBooks.sort((a, b) => {
+      return a.title.localeCompare(b.title);
+    });
   }
 
   return (
@@ -85,14 +95,14 @@ export default function Books() {
             <span className="mb-1.5 block text-sm font-medium text-slate-700">Category</span>
             <Select
               name="category"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              value={selectedCategory}
+              onChange={(event) => setSelectedCategory(event.target.value)}
               aria-label="Filter by category"
             >
               <option value="">All categories</option>
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
                 </option>
               ))}
             </Select>
@@ -102,8 +112,8 @@ export default function Books() {
             <span className="mb-1.5 block text-sm font-medium text-slate-700">Availability</span>
             <Select
               name="status"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
+              value={selectedStatus}
+              onChange={(event) => setSelectedStatus(event.target.value)}
               aria-label="Filter by availability"
             >
               <option value="">All books</option>
@@ -143,7 +153,7 @@ export default function Books() {
                     <div className="min-w-0">
                       <Link
                         to={`/books/${book.id}`}
-                        className="font-medium text-indigo-700 underline-offset-2 hover:underline"
+                        className="font-medium text-indigo-700 underline-offset-2"
                       >
                         {book.title}
                       </Link>

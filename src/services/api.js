@@ -9,22 +9,20 @@ export function today() {
 
 // A loan is overdue when it has not been returned and the due date is before today
 export function isOverdue(loan) {
-  return !loan.returnDate && loan.dueDate < today();
+  return loan.returnDate === null && loan.dueDate < today();
+}
+
+// Count how many copies of a book are currently issued (not returned)
+export function getIssuedCopies(bookId, loans) {
+  const activeLoans = loans.filter((loan) => {
+    return loan.bookId === bookId && loan.returnDate === null;
+  });
+
+  return activeLoans.length;
 }
 
 // Count how many copies are currently available for a book
 export function availableCopies(book, loans) {
-  let issuedCount = 0;
-
-  for (let i = 0; i < loans.length; i++) {
-    const loan = loans[i];
-    const isSameBook = loan.bookId === book.id;
-    const isStillIssued = !loan.returnDate;
-
-    if (isSameBook && isStillIssued) {
-      issuedCount = issuedCount + 1;
-    }
-  }
-
+  const issuedCount = getIssuedCopies(book.id, loans);
   return book.totalCopies - issuedCount;
 }

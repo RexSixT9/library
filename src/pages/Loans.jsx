@@ -16,40 +16,35 @@ export default function Loans() {
     return <Message error>{error}</Message>;
   }
 
-  // Build a list of active loans with the related book info
-  const activeLoans = [];
-  for (let i = 0; i < loans.length; i++) {
-    const loan = loans[i];
+  // Get only loans that are still active (not returned)
+  const activeLoans = loans.filter((loan) => {
+    return loan.returnDate === null;
+  });
 
-    if (!loan.returnDate) {
-      let book = null;
-      for (let j = 0; j < books.length; j++) {
-        if (books[j].id === loan.bookId) {
-          book = books[j];
-        }
-      }
+  // Add book details to each loan so the table is easy to render
+  const loanRows = activeLoans.map((loan) => {
+    const book = books.find((item) => {
+      return item.id === loan.bookId;
+    });
 
-      const overdue = isOverdue(loan);
-
-      activeLoans.push({
-        id: loan.id,
-        borrowerName: loan.borrowerName,
-        issueDate: loan.issueDate,
-        dueDate: loan.dueDate,
-        bookTitle: book ? book.title : "Unknown book",
-        bookAuthor: book ? book.author : "Book record not found",
-        cover: book ? book.cover : "",
-        overdue: overdue,
-      });
-    }
-  }
+    return {
+      id: loan.id,
+      borrowerName: loan.borrowerName,
+      issueDate: loan.issueDate,
+      dueDate: loan.dueDate,
+      bookTitle: book ? book.title : "Unknown book",
+      bookAuthor: book ? book.author : "Book record not found",
+      cover: book ? book.cover : "",
+      overdue: isOverdue(loan),
+    };
+  });
 
   // Show overdue items first, then sort by due date
-  activeLoans.sort((a, b) => {
+  loanRows.sort((a, b) => {
     if (a.overdue !== b.overdue) {
       return a.overdue ? -1 : 1;
     }
-    return (a.dueDate || "").localeCompare(b.dueDate || "");
+    return a.dueDate.localeCompare(b.dueDate);
   });
 
   async function handleReturn(loanId) {
@@ -72,11 +67,11 @@ export default function Loans() {
 
       {actionError ? <Message error>{actionError}</Message> : null}
 
-      {activeLoans.length === 0 ? (
+      {loanRows.length === 0 ? (
         <Message>No books are issued right now.</Message>
       ) : (
         <Table head={["Book", "Borrower", "Issued date", "Due date", "Status", "Action"]}>
-          {activeLoans.map((loan) => {
+          {loanRows.map((loan) => {
             const isBusy = busyLoanId === loan.id;
 
             return (

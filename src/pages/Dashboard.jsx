@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
 import { isOverdue } from "../services/api";
-import { Badge, BookCover, Button, Card, Message, PageHeader } from "../components/ui";
+import { BookCover, Button, Card, Message, PageHeader } from "../components/ui";
 
 export default function Dashboard() {
   const { books, loans, loading, error } = useLibrary();
@@ -20,36 +20,30 @@ export default function Dashboard() {
     totalCopies = totalCopies + Number(books[i].totalCopies || 0);
   }
 
-  let issuedCount = 0;
-  for (let i = 0; i < loans.length; i++) {
-    if (!loans[i].returnDate) {
-      issuedCount = issuedCount + 1;
-    }
-  }
-
+  const activeLoans = loans.filter((loan) => {
+    return loan.returnDate === null;
+  });
+  const issuedCount = activeLoans.length;
   const availableCount = totalCopies - issuedCount;
 
   // Find overdue loans and attach the book title/cover
-  const overdueItems = [];
-  for (let i = 0; i < loans.length; i++) {
-    const loan = loans[i];
-    if (isOverdue(loan)) {
-      let book = null;
-      for (let j = 0; j < books.length; j++) {
-        if (books[j].id === loan.bookId) {
-          book = books[j];
-        }
-      }
+  const overdueLoans = loans.filter((loan) => {
+    return isOverdue(loan);
+  });
 
-      overdueItems.push({
-        id: loan.id,
-        borrowerName: loan.borrowerName,
-        dueDate: loan.dueDate,
-        bookTitle: book ? book.title : "Unknown book",
-        cover: book ? book.cover : "",
-      });
-    }
-  }
+  const overdueItems = overdueLoans.map((loan) => {
+    const book = books.find((item) => {
+      return item.id === loan.bookId;
+    });
+
+    return {
+      id: loan.id,
+      borrowerName: loan.borrowerName,
+      dueDate: loan.dueDate,
+      bookTitle: book ? book.title : "Unknown book",
+      cover: book ? book.cover : "",
+    };
+  });
 
   const stats = [
     { label: "Total copies", value: totalCopies },
@@ -75,10 +69,7 @@ export default function Dashboard() {
       </div>
 
       <Card>
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold text-slate-900">Overdue books</h2>
-          {overdueItems.length > 0 ? <Badge tone="red">{overdueItems.length} overdue</Badge> : <Badge tone="green">All clear</Badge>}
-        </div>
+        <h2 className="text-lg font-semibold text-slate-900">Overdue books</h2>
 
         <div className="mt-5">
           {overdueItems.length === 0 ? (

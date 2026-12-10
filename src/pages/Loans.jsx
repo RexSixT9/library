@@ -1,6 +1,6 @@
 import { useState } from "react";
 import useLibrary from "../hooks/useLibrary";
-import { api, isOverdue, today } from "../services/api";
+import { isOverdue, markLoanReturned } from "../services/api";
 import { Badge, BookCover, Button, Message, PageHeader, Table } from "../components/ui";
 
 export default function Loans() {
@@ -16,12 +16,10 @@ export default function Loans() {
     return <Message error>{error}</Message>;
   }
 
-  // Get only loans that are still active (not returned)
   const activeLoans = loans.filter((loan) => {
     return loan.returnDate === null;
   });
 
-  // Add book details to each loan so the table is easy to render
   const loanRows = activeLoans.map((loan) => {
     const book = books.find((item) => {
       return item.id === loan.bookId;
@@ -39,7 +37,6 @@ export default function Loans() {
     };
   });
 
-  // Show overdue items first, then sort by due date
   loanRows.sort((a, b) => {
     if (a.overdue !== b.overdue) {
       return a.overdue ? -1 : 1;
@@ -52,7 +49,7 @@ export default function Loans() {
     setBusyLoanId(loanId);
 
     try {
-      await api.patch(`/loans/${loanId}`, { returnDate: today() });
+      await markLoanReturned(loanId);
       await loadData();
     } catch (err) {
       setActionError("Could not mark the book as returned. Please try again.");

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
-import { api, getIssuedCopies } from "../services/api";
+import { addBook, getIssuedCopies, updateBook } from "../services/api";
 import { BookCover, Button, Card, Input, Message, PageHeader } from "../components/ui";
 
 const emptyForm = {
@@ -26,12 +26,10 @@ export default function BookForm() {
 
   const isEditMode = Boolean(id);
 
-  // Find the book when editing
   const book = books.find((item) => {
     return String(item.id) === String(id);
   });
 
-  // Fill the form when the page opens
   useEffect(() => {
     if (loading) {
       return;
@@ -129,9 +127,9 @@ export default function BookForm() {
 
     try {
       if (isEditMode) {
-        await api.patch(`/books/${book.id}`, bookData);
+        await updateBook(book.id, bookData);
       } else {
-        await api.post("/books", bookData);
+        await addBook(bookData);
       }
 
       navigate("/books");

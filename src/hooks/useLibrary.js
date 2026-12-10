@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { api } from "../services/api";
+import { getBooks, getLoans } from "../services/api";
 
-// This hook loads books and loans from json-server.
-// Pages can use this hook to get data and reload it after changes.
 export default function useLibrary() {
   const [books, setBooks] = useState([]);
   const [loans, setLoans] = useState([]);
@@ -14,11 +12,11 @@ export default function useLibrary() {
     setError("");
 
     try {
-      const booksResponse = await api.get("/books");
-      const loansResponse = await api.get("/loans");
+      const booksData = await getBooks();
+      const loansData = await getLoans();
 
-      setBooks(booksResponse.data);
-      setLoans(loansResponse.data);
+      setBooks(booksData);
+      setLoans(loansData);
     } catch (err) {
       setError("Could not load data. Make sure JSON Server is running (npm run server).");
     } finally {

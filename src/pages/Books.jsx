@@ -20,7 +20,6 @@ export default function Books() {
     return <Message error>{error}</Message>;
   }
 
-  // Build a list of categories for the filter dropdown
   const categories = [];
   for (let i = 0; i < books.length; i++) {
     const category = books[i].category;
@@ -30,7 +29,6 @@ export default function Books() {
   }
   categories.sort();
 
-  // Start with all books, then apply filters one by one
   let visibleBooks = [...books];
 
   const search = searchText.trim().toLowerCase();

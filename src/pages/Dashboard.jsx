@@ -14,7 +14,6 @@ export default function Dashboard() {
     return <Message error>{error}</Message>;
   }
 
-  // Calculate simple totals
   let totalCopies = 0;
   for (let i = 0; i < books.length; i++) {
     totalCopies = totalCopies + Number(books[i].totalCopies || 0);
@@ -26,7 +25,6 @@ export default function Dashboard() {
   const issuedCount = activeLoans.length;
   const availableCount = totalCopies - issuedCount;
 
-  // Find overdue loans and attach the book title/cover
   const overdueLoans = loans.filter((loan) => {
     return isOverdue(loan);
   });

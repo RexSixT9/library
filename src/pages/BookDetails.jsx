@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
-import { api, availableCopies, getIssuedCopies, today } from "../services/api";
+import { addLoan, availableCopies, deleteBook, deleteLoan, getIssuedCopies, today } from "../services/api";
 import { Badge, BookCover, Button, Card, Input, Message, Modal, PageHeader } from "../components/ui";
 
 export default function BookDetails() {
@@ -24,7 +24,6 @@ export default function BookDetails() {
     return <Message error>{error}</Message>;
   }
 
-  // Find the book that matches the id from the URL
   const book = books.find((item) => {
     return String(item.id) === String(id);
   });
@@ -105,7 +104,7 @@ export default function BookDetails() {
     setIsWorking(true);
 
     try {
-      await api.post("/loans", newLoan);
+      await addLoan(newLoan);
       await loadData();
       setShowIssueModal(false);
       setBorrowerName("");
@@ -128,16 +127,15 @@ export default function BookDetails() {
     setIsWorking(true);
 
     try {
-      // Remove loan records for this book first, then remove the book.
       const relatedLoans = loans.filter((loan) => {
         return loan.bookId === book.id;
       });
 
       for (let i = 0; i < relatedLoans.length; i++) {
-        await api.delete(`/loans/${relatedLoans[i].id}`);
+        await deleteLoan(relatedLoans[i].id);
       }
 
-      await api.delete(`/books/${book.id}`);
+      await deleteBook(book.id);
       navigate("/books");
     } catch (err) {
       setActionError("Could not delete the book. Please try again.");

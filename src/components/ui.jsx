@@ -148,7 +148,6 @@ export function BookCover({ src, title, className = "" }) {
     );
   }
 
-  // Show the image, and if it fails to load, swap to a simple fallback box.
   return (
     <div className={`relative overflow-hidden rounded-md border border-slate-200 bg-slate-100 ${className}`}>
       <img

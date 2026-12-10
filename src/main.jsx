@@ -1,43 +1,42 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
+import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import BookDetails from "./pages/BookDetails";
 import BookForm from "./pages/BookForm";
 import Loans from "./pages/Loans";
 
-const link = ({ isActive }) =>
-  isActive
-    ? "text-indigo-600 font-medium"
-    : "text-slate-500 hover:text-slate-900";
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-slate-50">
+        <Header />
 
-createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <nav className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap gap-4 p-4">
-        <span className="mr-auto font-semibold">Library Inventory</span>
-        <NavLink to="/" className={link}>
-          Dashboard
-        </NavLink>
-        <NavLink to="/books" className={link}>
-          Books
-        </NavLink>
-        <NavLink to="/loans" className={link}>
-          Issued books
-        </NavLink>
+        <main className="mx-auto max-w-6xl px-4 py-8">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/books" element={<Books />} />
+            <Route path="/books/new" element={<BookForm />} />
+            <Route path="/books/:id" element={<BookDetails />} />
+            <Route path="/books/:id/edit" element={<BookForm />} />
+            <Route path="/loans" element={<Loans />} />
+            <Route
+              path="*"
+              element={
+                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
+                  <h1 className="text-xl font-semibold text-slate-900">Page not found</h1>
+                  <p className="mt-2 text-sm text-slate-500">The page you are looking for does not exist.</p>
+                </div>
+              }
+            />
+          </Routes>
+        </main>
       </div>
-    </nav>
-    <main className="mx-auto max-w-6xl space-y-4 p-4">
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/books" element={<Books />} />
-        <Route path="/books/new" element={<BookForm />} />
-        <Route path="/books/:id" element={<BookDetails />} />
-        <Route path="/books/:id/edit" element={<BookForm />} />
-        <Route path="/loans" element={<Loans />} />
-        <Route path="*" element={<p>Page not found.</p>} />
-      </Routes>
-    </main>
-  </BrowserRouter>,
-);
+    </BrowserRouter>
+  );
+}
+
+const rootElement = document.getElementById("root");
+createRoot(rootElement).render(<App />);

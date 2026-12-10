@@ -1,27 +1,31 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../services/api";
 
 export default function useLibrary() {
-  const [data, setData] = useState({ books: [], loans: [] });
+  const [books, setBooks] = useState([]);
+  const [loans, setLoans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const reload = useCallback(async () => {
+  async function loadData() {
+    setLoading(true);
     try {
-      const [b, l] = await Promise.all([api.get("/books"), api.get("/loans")]);
-      setData({ books: b.data, loans: l.data });
+      const booksResponse = await api.get("/books");
+      const loansResponse = await api.get("/loans");
+
+      setBooks(booksResponse.data);
+      setLoans(loansResponse.data);
       setError("");
-    } catch {
-      setError(
-        "Could not load data. Check that JSON Server is running (npm run server).",
-      );
+    } catch (err) {
+      setError("Could not load data. Make sure JSON Server is running (npm run server).");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }
 
   useEffect(() => {
-    reload();
-  }, [reload]);
-  return { ...data, loading, error, reload };
+    loadData();
+  }, []);
+
+  return { books, loans, loading, error, loadData };
 }

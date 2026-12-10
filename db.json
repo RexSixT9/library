@@ -8,7 +8,8 @@
       "category": "Programming",
       "year": 2008,
       "totalCopies": 2,
-      "shelf": "A1"
+      "shelf": "A1",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
     },
     {
       "id": 2,
@@ -18,7 +19,8 @@
       "category": "Fiction",
       "year": 1813,
       "totalCopies": 2,
-      "shelf": "B2"
+      "shelf": "B2",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
     },
     {
       "id": 3,
@@ -28,59 +30,95 @@
       "category": "Science",
       "year": 1988,
       "totalCopies": 1,
-      "shelf": "C1"
+      "shelf": "C1",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg"
     },
     {
-      "title": "Dec",
-      "author": "dec",
-      "isbn": "4545545",
+      "id": 4,
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt and David Thomas",
+      "isbn": "9780135957059",
+      "category": "Programming",
+      "year": 1999,
+      "totalCopies": 2,
+      "shelf": "A2",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "isbn": "9780735211292",
+      "category": "Self Help",
+      "year": 2018,
+      "totalCopies": 3,
+      "shelf": "D1",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+    },
+    {
+      "id": 6,
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "isbn": "9780547928227",
       "category": "Fiction",
-      "year": 2025,
+      "year": 1937,
+      "totalCopies": 2,
+      "shelf": "B1",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "isbn": "9780062316097",
+      "category": "History",
+      "year": 2011,
+      "totalCopies": 2,
+      "shelf": "C2",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg"
+    },
+    {
+      "id": 8,
+      "title": "The Design of Everyday Things",
+      "author": "Don Norman",
+      "isbn": "9780465050659",
+      "category": "Design",
+      "year": 2013,
       "totalCopies": 1,
-      "shelf": "1",
-      "id": 4
+      "shelf": "D2",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780465050659-L.jpg"
+    },
+    {
+      "id": 9,
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "isbn": "9781455586691",
+      "category": "Productivity",
+      "year": 2016,
+      "totalCopies": 2,
+      "shelf": "D3",
+      "cover": "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg"
+    },
+    {
+      "id": 10,
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "isbn": "9780061122415",
+      "category": "Fiction",
+      "year": 1988,
+      "totalCopies": 2,
+      "shelf": "B3",
+      "cover": "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg"
     }
   ],
   "loans": [
     {
-      "id": 1,
-      "bookId": 3,
-      "borrowerName": "Anu",
-      "issueDate": "2026-11-10",
-      "dueDate": "2026-11-24",
-      "returnDate": "2026-12-07"
-    },
-    {
-      "borrowerName": "Rex",
-      "dueDate": "2026-12-06",
-      "bookId": 3,
-      "issueDate": "2026-12-06",
-      "returnDate": "2026-12-08",
-      "id": 2
-    },
-    {
-      "borrowerName": "Rex",
-      "dueDate": "2026-12-27",
-      "bookId": 1,
-      "issueDate": "2026-12-07",
-      "returnDate": "2026-12-08",
-      "id": 3
-    },
-    {
-      "borrowerName": "Suni",
-      "dueDate": "2026-12-06",
-      "bookId": 4,
-      "issueDate": "2026-12-05",
-      "returnDate": "2026-12-08",
-      "id": 4
-    },
-    {
-      "borrowerName": "Sasi",
+      "bookId": 5,
+      "borrowerName": "Thomas",
+      "issueDate": "2026-12-09",
       "dueDate": "2026-12-10",
-      "bookId": 1,
-      "issueDate": "2026-12-10",
-      "returnDate": null,
-      "id": 5
+      "returnDate": "2026-12-11",
+      "id": 7
     }
   ]
 }

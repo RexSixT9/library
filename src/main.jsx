@@ -7,6 +7,7 @@ import Books from "./pages/Books";
 import BookDetails from "./pages/BookDetails";
 import BookForm from "./pages/BookForm";
 import Loans from "./pages/Loans";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -22,15 +23,7 @@ function App() {
             <Route path="/books/:id" element={<BookDetails />} />
             <Route path="/books/:id/edit" element={<BookForm />} />
             <Route path="/loans" element={<Loans />} />
-            <Route
-              path="*"
-              element={
-                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-                  <h1 className="text-xl font-semibold text-slate-900">Page not found</h1>
-                  <p className="mt-2 text-sm text-slate-500">The page you are looking for does not exist.</p>
-                </div>
-              }
-            />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       </div>
